@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       #d1{
+        width: 100%;
+        height: 150px;
+        border: 2px solid rgb(114, 250, 241);
+       padding: 10px;
+       font-size: 16px;
+       }
+      .result{
+        margin-top: 10px;
+        font-size: 16px;
+      }
+      body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    /* soft background image */
+    background-image: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* overlay effect so image is not over */
+    background-color: rgba(255,255,255,0.85);
+    background-blend-mode: overlay;
+}
+
+h2, h3{
+    text-align: center;
+}
+
+textarea{
+    display: block;
+    margin: auto;
+    max-width: 700px;
+    background: rgba(255,255,255,0.9);
+}
+
+.result{
+    max-width: 700px;
+    margin: 15px auto;
+    padding: 10px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 5px;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <h2>Text utilities Project</h2>
+    <textarea id="d1"></textarea>
+        <h3>Result</h3>
+        <div id="res" class="result"></div>
+        <script>
+             const textinput=document.getElementById("d1")
+             textinput.addEventListener("input", analyzetext)
+             function analyzetext(){
+                const text=textinput.value
+                //total no of charecter
+                const v2=text.match(/[a-zA-Z]/g) || []
+                const noofch=v2.length
+                //total no of lower case
+                const v3=text.match(/[a-z]/g) || []
+                const nooflowercase=v3.length
+                //total no of upper case
+                const v4=text.match(/[A-Z]/g) || []
+                const noofuppercase=v4.length
+                document.getElementById("res").innerText=`
+                Total letter = ${noofch}
+                Total no of lower case=${nooflowercase}
+                 Total no of upper  case=${noofuppercase}
+                `
+             // no of word 
+             //const v5=text.trim().split(" ")
+             const v5 = text.trim().split(/\s+/)
+             const noofword=v5.length
+             // no of space
+             const v6=text.match(/ /g ) || []
+             const no_of_space=v6.length
+             //no of line
+             const v7=text.match(/\n/g) || []
+             const no_of_line=v7.length
+             //no of vowels
+             const v8 = text.match(/[aA,eE,iI,oO,uU]/g) || []
+             const no_of_vowel=v8.length
+            // no of consonent
+            const v9 = text.match(/[b-df-hj-np-tv-z]/gi) || []
+            const no_of_consonent=v9.length
+             document.getElementById("res").innerText=`
+             total letter=${noofch}
+              Total no of lower case=${nooflowercase}
+               Total no of upper  case=${noofuppercase}
+               total no of word =${noofword}
+               total no of space=${no_of_space}
+               total no of line = ${no_of_line}
+               total no of vowel = ${no_of_vowel}
+              total no of consonent = ${no_of_consonent}
+             `
+             }
+
+        </script>
+</body>
+</html>
